@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAFFS — STAFFS IS YOUR STAFF</title>
+<meta name="description" content="1998년 삼성전자에서 분사한 대한민국 종합 HR서비스 기업, 스탭스. 이음·공유·리딩으로 기업과 인재를 연결합니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{
+  --blue:#1f5bff; --blue-2:#3d7bff; --cyan:#33e1ff; --ink:#05070f; --ink-2:#0b1022;
+  --line:rgba(255,255,255,.08); --mute:rgba(255,255,255,.58); --paper:#f4f6fb;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;background:var(--ink);color:#fff;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;letter-spacing:-.02em;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--blue);color:#fff}
+
+/* ---------- progress + cursor glow ---------- */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:100}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(31,91,255,.16),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:22px clamp(20px,4vw,56px);transition:background .4s,padding .4s,backdrop-filter .4s}
+nav.scrolled{background:rgba(5,7,15,.72);backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:22px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-style:normal;font-size:16px}
+nav ul{display:flex;gap:34px;list-style:none;font-size:14px;color:var(--mute)}
+nav ul a{transition:color .2s}
+nav ul a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;
+  background:#fff;color:var(--ink);transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(31,91,255,.45)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)}
+@media(max-width:860px){nav ul{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:140px clamp(20px,5vw,80px) 80px;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;z-index:0;animation:float 14s ease-in-out infinite}
+.orb.a{width:620px;height:620px;background:var(--blue);top:-180px;right:-120px}
+.orb.b{width:420px;height:420px;background:#7a3dff;bottom:-160px;left:-100px;animation-delay:-6s;opacity:.35}
+@keyframes float{50%{transform:translate(-40px,50px) scale(1.08)}}
+.hero>*:not(#net):not(.orb){position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.hero h1{font-size:clamp(56px,12.5vw,210px);line-height:.88;font-weight:900;letter-spacing:-.055em;margin:28px 0 36px}
+.hero h1 .row{display:block;overflow:hidden}
+.hero h1 .row span{display:inline-block;transform:translateY(110%);animation:up 1.1s var(--ease) forwards}
+.hero h1 .row:nth-child(2) span{animation-delay:.12s}
+.hero h1 .row:nth-child(3) span{animation-delay:.24s}
+.hero h1 .stroke{-webkit-text-stroke:2px rgba(255,255,255,.85);color:transparent}
+.hero h1 .grad{background:linear-gradient(100deg,#fff 10%,var(--blue-2) 45%,var(--cyan) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:up 1.1s .24s var(--ease) forwards,shine 6s 1.4s linear infinite}
+@keyframes up{to{transform:none}}
+@keyframes shine{to{background-position:-200% 0}}
+.hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;opacity:0;animation:fade 1s .7s forwards}
+.hero-foot p{max-width:520px;font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:rgba(255,255,255,.78)}
+.hero-foot p b{color:#fff}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+@keyframes fade{to{opacity:1}}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:var(--mute);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint::after{content:"";width:1px;height:44px;background:linear-gradient(var(--cyan),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;background:var(--ink-2);position:relative;z-index:2}
+.track{display:flex;gap:60px;width:max-content;animation:scroll 38s linear infinite}
+.track span{font-size:clamp(26px,3.4vw,46px);font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:60px;color:rgba(255,255,255,.9)}
+.track span:nth-child(even){-webkit-text-stroke:1px rgba(255,255,255,.4);color:transparent}
+.track span::after{content:"✦";color:var(--blue-2);font-size:.6em;-webkit-text-stroke:0}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative;z-index:2;padding:clamp(100px,14vw,180px) clamp(20px,5vw,80px)}
+.wrap{max-width:1280px;margin:0 auto}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:72px}
+.sec-head h2{font-size:clamp(38px,5.4vw,76px);line-height:1.05;font-weight:800;letter-spacing:-.045em}
+.sec-head h2 em{font-style:normal;color:var(--blue-2)}
+.sec-head p{color:var(--mute);font-size:18px;line-height:1.7;max-width:460px;justify-self:end}
+@media(max-width:860px){.sec-head{grid-template-columns:1fr}.sec-head p{justify-self:start}}
+
+.reveal{opacity:0;transform:translateY(48px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ---------- manifesto ---------- */
+.manifesto{padding-block:clamp(120px,16vw,220px)}
+.manifesto h2{font-size:clamp(32px,5vw,72px);line-height:1.25;font-weight:800;letter-spacing:-.045em;max-width:1180px}
+.manifesto h2 .w{color:rgba(255,255,255,.14);transition:color .5s}
+.manifesto h2 .w.lit{color:#fff}
+.manifesto h2 .w.hl.lit{color:var(--cyan)}
+.manifesto small{display:block;margin-top:48px;color:var(--mute);font-size:15px;letter-spacing:.04em}
+
+/* ---------- stats ---------- */
+.stats{background:linear-gradient(180deg,var(--ink),var(--ink-2))}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.stat{padding:44px 28px 40px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat:not(:first-child){padding-left:28px}
+.stat .num{font-size:clamp(48px,6.4vw,96px);font-weight:900;letter-spacing:-.05em;line-height:1;
+  background:linear-gradient(180deg,#fff 40%,rgba(255,255,255,.45));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .num sup{font-size:.36em;vertical-align:top;margin-left:4px;color:var(--cyan);-webkit-text-fill-color:var(--cyan)}
+.stat .lbl{margin-top:18px;font-size:16px;font-weight:600}
+.stat .sub{margin-top:6px;font-size:14px;color:var(--mute);line-height:1.5}
+@media(max-width:860px){.stat-grid{grid-template-columns:1fr 1fr}.stat{padding:36px 18px!important;border-bottom:1px solid var(--line)}.stat:nth-child(2n){border-right:0}}
+
+/* ---------- values (이음 공유 리딩) ---------- */
+.values{background:var(--paper);color:var(--ink)}
+.values .sec-head p{color:#5a6278}
+.values .sec-head h2 em{color:var(--blue)}
+.v-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.v-card{position:relative;border-radius:28px;padding:44px 36px 40px;background:#fff;overflow:hidden;min-height:420px;display:flex;flex-direction:column;
+  box-shadow:0 1px 0 rgba(5,7,15,.04),0 20px 50px -30px rgba(5,7,15,.25);transition:transform .6s var(--ease),background .5s,color .5s}
+.v-card:hover{transform:translateY(-10px);background:var(--blue);color:#fff}
+.v-card .k{font-size:110px;font-weight:900;letter-spacing:-.06em;line-height:1;color:var(--blue);transition:color .5s}
+.v-card:hover .k{color:#fff}
+.v-card .en{font-size:13px;letter-spacing:.24em;font-weight:700;margin-top:12px;opacity:.6}
+.v-card h3{font-size:26px;margin-top:auto;padding-top:40px;font-weight:800}
+.v-card p{margin-top:12px;line-height:1.7;opacity:.72;font-size:16px}
+.v-card svg{position:absolute;right:-40px;top:-40px;width:220px;height:220px;opacity:.08;transition:transform 1s var(--ease),opacity .5s}
+.v-card:hover svg{transform:rotate(60deg) scale(1.1);opacity:.25}
+@media(max-width:960px){.v-grid{grid-template-columns:1fr}.v-card{min-height:320px}}
+
+/* ---------- business ---------- */
+.biz-list{border-top:1px solid var(--line)}
+.biz{display:grid;grid-template-columns:90px 1.1fr 1.4fr 60px;gap:30px;align-items:center;padding:42px 0;border-bottom:1px solid var(--line);
+  position:relative;cursor:default;transition:padding .5s var(--ease)}
+.biz::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,91,255,.22),rgba(51,225,255,.04));transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease);z-index:-1;border-radius:4px}
+.biz:hover::before{transform:scaleX(1)}
+.biz:hover{padding-left:24px;padding-right:24px}
+.biz .no{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.biz h3{font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-.04em}
+.biz h3 small{display:block;font-size:13px;letter-spacing:.2em;color:var(--cyan);font-weight:600;margin-bottom:8px}
+.biz p{color:rgba(255,255,255,.7);line-height:1.7;font-size:16px}
+.biz .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.biz .tags span{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.8)}
+.biz .arr{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;transition:all .5s var(--ease)}
+.biz:hover .arr{background:#fff;color:var(--ink);transform:rotate(-45deg)}
+@media(max-width:860px){.biz{grid-template-columns:1fr;gap:14px}.biz .arr{display:none}}
+
+/* ---------- history ---------- */
+.history{background:var(--ink-2);overflow:hidden}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:20px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line)}
+.tl .bar{position:absolute;left:0;top:9px;height:1px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width 2.2s var(--ease)}
+.tl.in .bar{width:100%}
+.ev{position:relative;padding-top:48px}
+.ev::before{content:"";position:absolute;top:2px;left:0;width:15px;height:15px;border-radius:50%;background:var(--ink-2);border:2px solid var(--cyan);box-shadow:0 0 0 6px rgba(51,225,255,.1)}
+.ev .y{font-size:clamp(44px,5vw,72px);font-weight:900;letter-spacing:-.05em;line-height:1}
+.ev h4{margin-top:18px;font-size:18px;font-weight:700;line-height:1.45}
+.ev p{margin-top:10px;color:var(--mute);font-size:15px;line-height:1.65}
+@media(max-width:960px){.tl{grid-template-columns:1fr 1fr;row-gap:56px}.tl::before,.tl .bar{display:none}}
+@media(max-width:560px){.tl{grid-template-columns:1fr}}
+
+/* ---------- quote / big band ---------- */
+.band{padding:0;overflow:hidden;position:relative}
+.band .inner{position:relative;padding:clamp(120px,16vw,220px) clamp(20px,5vw,80px);background:var(--blue);text-align:center;overflow:hidden}
+.band .inner::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(51,225,255,.5),transparent 30%);animation:spin 10s linear infinite}
+.band .inner::after{content:"";position:absolute;inset:2px;background:radial-gradient(ellipse at top,#2a66ff,#0a2fb8 80%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.band .content{position:relative;z-index:2}
+.band h2{font-size:clamp(40px,7vw,120px);font-weight:900;letter-spacing:-.055em;line-height:1}
+.band p{margin:30px auto 44px;font-size:clamp(18px,2vw,24px);color:rgba(255,255,255,.85);max-width:640px;line-height:1.6}
+.band .btn{background:#fff;color:var(--blue);font-size:16px;padding:16px 30px}
+
+/* ---------- contact / footer ---------- */
+footer{position:relative;z-index:2;padding:90px clamp(20px,5vw,80px) 40px;border-top:1px solid var(--line)}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.f-grid h5{font-size:12px;letter-spacing:.2em;color:var(--mute);font-weight:600;margin-bottom:18px}
+.f-grid p,.f-grid a{font-size:15px;line-height:1.9;color:rgba(255,255,255,.82)}
+.f-grid .big{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.2;color:#fff}
+.giant{margin-top:90px;font-size:clamp(80px,22vw,360px);font-weight:900;letter-spacing:-.07em;line-height:.8;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:20px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.f-grid{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .row span,.hero-foot,.reveal{transform:none;opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="glow"></div>
+
+<nav id="nav">
+  <a href="#top" class="logo"><i>S</i>STAFFS</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#values">Values</a></li>
+    <li><a href="#business">Business</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="btn">문의하기 →</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="orb a"></div><div class="orb b"></div>
+  <span class="eyebrow">Total HR Service · Since 1998</span>
+  <h1>
+    <span class="row"><span>STAFFS</span></span>
+    <span class="row"><span class="stroke">IS YOUR</span></span>
+    <span class="row"><span class="grad">STAFF.</span></span>
+  </h1>
+  <div class="hero-foot">
+    <p>당신의 멋진 도약에 <b>스탭스가 함께합니다.</b><br>최고의 기업과 최고의 인재를 잇는 대한민국 종합 HR서비스, 28년의 이야기.</p>
+    <div class="hero-cta">
+      <a href="#business" class="btn blue">사업영역 보기</a>
+      <a href="#about" class="btn ghost">스탭스 알아보기</a>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>채용대행</span><span>아웃소싱</span><span>인재파견</span><span>정부위탁사업</span><span>취업컨설팅</span><span>인쇄출판</span><span>HR 플랫폼</span><span>CONNECT</span>
+    <span>채용대행</span><span>아웃소싱</span><span>인재파견</span><span>정부위탁사업</span><span>취업컨설팅</span><span>인쇄출판</span><span>HR 플랫폼</span><span>CONNECT</span>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="about">
+  <div class="wrap">
+    <span class="eyebrow reveal">About STAFFS</span>
+    <h2 id="manifesto" style="margin-top:36px">
+      1998년, 삼성전자에서 분사해 시작된 스탭스는 <span class="hl">최초</span>, <span class="hl">인재</span>, <span class="hl">연결</span>, <span class="hl">플랫폼</span>이라는 키워드로 HR 시장의 변화와 미래를 만들고 이끌어 갑니다.
+    </h2>
+    <small class="reveal">— STAFFS VISION · “이음, 공유, 리딩 정신을 통한 STAFF SERVICE”</small>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" style="padding-top:0">
+  <div class="wrap">
+    <div class="stat-grid">
+      <div class="stat reveal"><div class="num"><span data-count="28">0</span><sup>년</sup></div><div class="lbl">HR 전문 업력</div><div class="sub">1998년 10월 창립<br>삼성전자 분사 기업</div></div>
+      <div class="stat reveal d1"><div class="num"><span data-count="5200" data-sep>0</span><sup>명</sup></div><div class="lbl">전문인력</div><div class="sub">현장을 함께 만드는<br>스탭스의 전문가들</div></div>
+      <div class="stat reveal d2"><div class="num"><span data-count="50000" data-sep>0</span><sup>+</sup></div><div class="lbl">취업 컨설팅</div><div class="sub">5만 명 이상의<br>취업 컨설팅 노하우</div></div>
+      <div class="stat reveal d3"><div class="num"><span data-count="1000" data-sep>0</span><sup>+</sup></div><div class="lbl">공공 납품</div><div class="sub">고용노동부·지자체·학교<br>인쇄출판 납품 실적</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values" id="values">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">S는 <em>연결고리</em>입니다.<br>이음 · 공유 · 리딩</h2>
+      <p class="reveal d1">스탭스의 ‘S’는 이음과 연결을 상징합니다. 28년 동안 함께 나누고, 멋지게 이끌고, 미래로 이어 온 세 가지 정신이 스탭스를 만듭니다.</p>
+    </div>
+    <div class="v-grid">
+      <article class="v-card reveal">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6"><circle cx="35" cy="50" r="25"/><circle cx="65" cy="50" r="25"/></svg>
+        <div class="k">이음</div><div class="en">CONNECT</div>
+        <h3>28년, 미래로 이음</h3>
+        <p>기업과 인재, 오늘과 내일을 잇습니다. 최적의 매칭으로 서로의 도약을 연결합니다.</p>
+      </article>
+      <article class="v-card reveal d1">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6"><path d="M50 10v80M10 50h80M22 22l56 56M78 22L22 78"/></svg>
+        <div class="k">공유</div><div class="en">SHARE</div>
+        <h3>28년, 함께 나눔</h3>
+        <p>사랑과 나눔의 정신으로 장애인 표준사업장 운영 등 일자리의 가치를 함께 나눕니다.</p>
+      </article>
+      <article class="v-card reveal d2">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6"><path d="M10 80L50 20L90 80Z"/><path d="M30 80L50 50L70 80"/></svg>
+        <div class="k">리딩</div><div class="en">LEAD</div>
+        <h3>28년, 멋지게 리딩</h3>
+        <p>업계 최초의 기록을 써 온 도전 정신으로 HR 시장의 변화를 앞장서 이끌어 갑니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section id="business">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">기업과 인재를 위한<br><em>모든 HR 솔루션</em></h2>
+      <p class="reveal d1">채용부터 운영, 정부 일자리 사업과 디지털 플랫폼까지. 고객의 니즈에 맞춘 다섯 가지 사업으로 대한민국 고용 생태계를 움직입니다.</p>
+    </div>
+    <div class="biz-list">
+      <div class="biz reveal">
+        <span class="no">01</span>
+        <h3><small>BUSINESS SUPPORT</small>사업지원</h3>
+        <div><p>채용대행, 도급, 업무대행, 파견 등 고객의 니즈에 맞춘 사업지원 서비스를 제공합니다.</p>
+          <div class="tags"><span>채용대행 B2B</span><span>고용디딤돌 B2G</span><span>아웃소싱·파견</span><span>사무·외식·CS·시설·생산</span></div></div>
+        <span class="arr">→</span>
+      </div>
+      <div class="biz reveal">
+        <span class="no">02</span>
+        <h3><small>PUBLIC PROGRAMS</small>정부위탁사업</h3>
+        <div><p>고용노동부와 지자체의 일자리 사업을 운영하는 국내 최대 규모의 운영기관입니다.</p>
+          <div class="tags"><span>취업성공패키지</span><span>청년층 2만 명+ 참여</span><span>복합고용서비스 우수기관 1호</span></div></div>
+        <span class="arr">→</span>
+      </div>
+      <div class="biz reveal">
+        <span class="no">03</span>
+        <h3><small>CAREER CONSULTING</small>취업컨설팅</h3>
+        <div><p>5만 명 이상의 컨설팅 노하우로 대학, 특성화고, 채용박람회 현장에서 청년의 첫 도약을 돕습니다.</p>
+          <div class="tags"><span>채용박람회 운영</span><span>대학 취업캠프</span><span>특성화고 프로그램</span></div></div>
+        <span class="arr">→</span>
+      </div>
+      <div class="biz reveal">
+        <span class="no">04</span>
+        <h3><small>PRINT &amp; PUBLISHING</small>인쇄출판</h3>
+        <div><p>장애인 표준사업장인 자회사 유플러스가 명함, 교재, 현수막 등의 디자인·인쇄·출판 서비스를 제공합니다.</p>
+          <div class="tags"><span>장애인 표준사업장</span><span>1,000회+ 공공 납품</span></div></div>
+        <span class="arr">→</span>
+      </div>
+      <div class="biz reveal">
+        <span class="no">05</span>
+        <h3><small>ONLINE PLATFORM</small>온라인 플랫폼</h3>
+        <div><p>소셜 채용큐레이션 서비스 Huration과 근태관리 서비스 timecard로 HR을 디지털로 연결합니다.</p>
+          <div class="tags"><span>Huration</span><span>timecard</span><span>HR Tech</span></div></div>
+        <span class="arr">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="history" id="history">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">업계 <em>최초</em>의 기록,<br>앞으로의 20년을 향해</h2>
+      <p class="reveal d1">아웃소싱협회 초대회장사로 시작해 일자리창출 유공 산업포장까지. 스탭스의 걸음은 곧 대한민국 HR 아웃소싱의 역사입니다.</p>
+    </div>
+    <div class="tl" id="tl">
+      <div class="bar"></div>
+      <div class="ev reveal"><div class="y">1998</div><h4>스탭스 주식회사 창립</h4><p>삼성전자에서 분사하여 10월 1일 출범. 아웃소싱협회 초대회장을 역임했습니다.</p></div>
+      <div class="ev reveal d1"><div class="y">2005</div><h4>한국HR 아웃소싱 대상</h4><p>HR 아웃소싱 분야의 전문성과 서비스 품질을 인정받았습니다.</p></div>
+      <div class="ev reveal d2"><div class="y">2015</div><h4>업계 최초 산업포장</h4><p>일자리창출 유공 대한민국 산업포장 수상, 복합고용서비스 우수기관 1호 인증.</p></div>
+      <div class="ev reveal d3"><div class="y">2025</div><h4>민간위탁 우수기관 표창</h4><p>민간위탁 우수기관 표창과 한국생산성본부 CEO 대상을 수상했습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<section class="band">
+  <div class="inner">
+    <div class="content">
+      <span class="eyebrow" style="color:#bfefff">Next Leap</span>
+      <h2 style="margin-top:24px" class="reveal">당신의 멋진 도약,<br>스탭스가 함께합니다.</h2>
+      <p class="reveal d1">채용·아웃소싱·일자리 사업 등 무엇이든 HR 파트너 스탭스와 이야기해 보세요.</p>
+      <a href="tel:02-2178-8000" class="btn reveal d2">02-2178-8000 상담하기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h5>CONTACT</h5>
+        <p class="big">최고의 기업,<br>최고의 인재를 위한 종합 HR서비스</p>
+      </div>
+      <div>
+        <h5>HEAD OFFICE</h5>
+        <p>서울특별시 중구 동호로14길 7<br>스탭스 빌딩 (04607)</p>
+        <p style="margin-top:12px">평일 09:00 – 18:00<br>(점심 12:00 – 13:00, 공휴일 제외)</p>
+      </div>
+      <div>
+        <h5>GET IN TOUCH</h5>
+        <p><a href="tel:02-2178-8000">T. 02-2178-8000</a><br>F. 02-2178-8070<br><a href="https://www.staffs.co.kr" target="_blank" rel="noopener">www.staffs.co.kr ↗</a></p>
+      </div>
+    </div>
+    <div class="giant" aria-hidden="true">STAFFS</div>
+    <div class="copy"><span>스탭스 주식회사 · 대표 박현승</span><span>© 1998–2026 STAFFS. All rights reserved.</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nav + progress */
+  const nav = document.getElementById('nav'), bar = document.getElementById('progress');
+  const onScroll = () => {
+    const h = document.documentElement;
+    nav.classList.toggle('scrolled', h.scrollTop > 40);
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+    lightWords();
+  };
+  addEventListener('scroll', onScroll, {passive:true});
+
+  /* cursor glow */
+  const glow = document.getElementById('glow');
+  addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+
+  /* reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll?.('[data-count]').forEach(count);
+    io.unobserve(e.target);
+  }), {threshold:.18});
+  document.querySelectorAll('.reveal, #tl').forEach(el => io.observe(el));
+
+  /* counters */
+  function count(el){
+    const end = +el.dataset.count, sep = el.hasAttribute('data-sep'), t0 = performance.now(), dur = reduce ? 0 : 1800;
+    const fmt = n => sep ? n.toLocaleString('ko-KR') : n;
+    const tick = t => {
+      const p = dur ? Math.min((t - t0) / dur, 1) : 1;
+      el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - p, 4))));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* manifesto word-by-word lighting */
+  const m = document.getElementById('manifesto');
+  const walk = node => [...node.childNodes].map(n => {
+    if (n.nodeType === 3) return n.textContent.split(/(\s+)/).map(w => w.trim() ? `<span class="w">${w}</span>` : w).join('');
+    return `<span class="w hl">${n.textContent}</span>`;
+  }).join('');
+  m.innerHTML = walk(m);
+  const words = [...m.querySelectorAll('.w')];
+  function lightWords(){
+    const r = m.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(Math.max((vh * .85 - r.top) / (r.height + vh * .35), 0), 1);
+    const n = Math.round(p * words.length);
+    words.forEach((w, i) => w.classList.toggle('lit', i < n));
+  }
+  if (reduce) words.forEach(w => w.classList.add('lit'));
+  onScroll();
+
+  /* hero network canvas — "S = 이음, 연결" */
+  const c = document.getElementById('net'), ctx = c.getContext('2d');
+  let W, H, pts = [], mouse = {x:-9999, y:-9999};
+  const DPR = Math.min(devicePixelRatio || 1, 2);
+  function resize(){
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * DPR; c.height = H * DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+    const n = Math.min(110, Math.floor(W * H / 14000));
+    pts = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*1.6+.6}));
+  }
+  c.parentElement.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; });
+  c.parentElement.addEventListener('pointerleave', () => mouse.x = mouse.y = -9999);
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for (const p of pts){
+      if (!reduce){ p.x += p.vx; p.y += p.vy; }
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+      if (d < 140){ p.x += dx / d * 1.2; p.y += dy / d * 1.2; }
+    }
+    for (let i = 0; i < pts.length; i++){
+      for (let j = i + 1; j < pts.length; j++){
+        const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 130){ ctx.strokeStyle = `rgba(90,150,255,${(1 - d/130) * .35})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+      }
+      const md = Math.hypot(pts[i].x - mouse.x, pts[i].y - mouse.y);
+      if (md < 220){ ctx.strokeStyle = `rgba(51,225,255,${(1 - md/220) * .6})`; ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); }
+    }
+    for (const p of pts){ ctx.fillStyle = 'rgba(180,210,255,.9)'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  addEventListener('resize', resize);
+  resize(); draw();
+})();
+</script>
+</body>
+</html>
